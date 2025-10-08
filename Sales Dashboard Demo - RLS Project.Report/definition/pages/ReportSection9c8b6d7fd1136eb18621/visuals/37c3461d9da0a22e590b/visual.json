@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "37c3461d9da0a22e590b",
+  "position": {
+    "x": 9.6055210305030236,
+    "y": 289.53784820516256,
+    "z": 1000,
+    "height": 230.53250473207257,
+    "width": 404.80410057119889,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_DueDate"
+                    }
+                  },
+                  "Property": "Due_CalendarYear"
+                }
+              },
+              "queryRef": "Sum(Dim_DueDate.CalendarYear)",
+              "nativeQueryRef": "Due_CalendarYear"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "All Measures"
+                    }
+                  },
+                  "Property": "Sales Amount"
+                }
+              },
+              "queryRef": "All Measures.Sales Amount",
+              "nativeQueryRef": "Sales Amount"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

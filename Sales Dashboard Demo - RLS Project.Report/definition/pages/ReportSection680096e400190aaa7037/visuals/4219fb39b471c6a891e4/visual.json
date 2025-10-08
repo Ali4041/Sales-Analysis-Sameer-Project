@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "4219fb39b471c6a891e4",
+  "position": {
+    "x": 436.36509824285167,
+    "y": 218.18254912142584,
+    "z": 1000,
+    "height": 406.17631786127072,
+    "width": 758.83616140973891,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "All Measures"
+                    }
+                  },
+                  "Property": "cancatenatex"
+                }
+              },
+              "queryRef": "All Measures.cancatenatex",
+              "nativeQueryRef": "cancatenatex"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

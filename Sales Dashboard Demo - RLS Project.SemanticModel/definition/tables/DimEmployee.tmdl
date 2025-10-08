@@ -1,0 +1,354 @@
+table DimEmployee
+	lineageTag: 142141c0-8d93-4544-8134-c5ba0281b823
+
+	column EmployeeKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 39b190c1-3cea-403d-9f36-2caf11acd592
+		summarizeBy: none
+		sourceColumn: EmployeeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ParentEmployeeKey
+		dataType: int64
+		formatString: 0
+		lineageTag: c12628e6-ddb3-45da-aef9-6a197dd872ff
+		summarizeBy: count
+		sourceColumn: ParentEmployeeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeNationalIDAlternateKey
+		dataType: string
+		lineageTag: 1941313b-fa58-4f39-b147-fe9aac35879c
+		summarizeBy: none
+		sourceColumn: EmployeeNationalIDAlternateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ParentEmployeeNationalIDAlternateKey
+		dataType: string
+		lineageTag: 6cc6441a-5cdb-440a-b90a-f8cfd80fe04f
+		summarizeBy: none
+		sourceColumn: ParentEmployeeNationalIDAlternateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesTerritoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 512e3d7a-16b5-49de-a946-55c1fd8f4c21
+		summarizeBy: count
+		sourceColumn: SalesTerritoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstName
+		dataType: string
+		lineageTag: dc3176c1-a8bf-4c34-8d00-6308a1117d42
+		summarizeBy: none
+		sourceColumn: FirstName
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastName
+		dataType: string
+		lineageTag: a9f5bc33-0db6-4a8a-bcc8-e5a9ccf5710d
+		summarizeBy: none
+		sourceColumn: LastName
+
+		annotation SummarizationSetBy = Automatic
+
+	column MiddleName
+		dataType: string
+		lineageTag: 85d2c419-42b9-4618-8c44-2ec3d5184149
+		summarizeBy: none
+		sourceColumn: MiddleName
+
+		annotation SummarizationSetBy = Automatic
+
+	column NameStyle
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2d69a2dc-6b93-4365-8973-5bef0372d76e
+		summarizeBy: none
+		sourceColumn: NameStyle
+
+		annotation SummarizationSetBy = Automatic
+
+	column Title
+		dataType: string
+		lineageTag: 227af9af-d2b7-45ae-8f93-49f57c847c33
+		summarizeBy: none
+		sourceColumn: Title
+
+		annotation SummarizationSetBy = Automatic
+
+	column HireDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0961c610-a9e8-4b7d-a383-9c60184aec21
+		summarizeBy: none
+		sourceColumn: HireDate
+
+		variation Variation
+			isDefault
+			relationship: 538ac88a-b14e-4755-8031-49c0c654daf9
+			defaultHierarchy: LocalDateTable_65288133-57a8-433a-89fd-d133994b4168.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column BirthDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f9bbeafa-1b98-4b1b-a3cd-8881b716dd10
+		summarizeBy: none
+		sourceColumn: BirthDate
+
+		variation Variation
+			isDefault
+			relationship: 0a0bb32b-9c4a-4530-9d3c-e5f889626baf
+			defaultHierarchy: LocalDateTable_32c20bb6-22b9-4dff-aeb8-ecf693b2b7ff.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column LoginID
+		dataType: string
+		lineageTag: e1326c31-27cf-4f29-991b-e12b65ec4db0
+		summarizeBy: none
+		sourceColumn: LoginID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmailAddress
+		dataType: string
+		lineageTag: 1d8510c4-ce13-4aa1-baa7-690abfc4afe4
+		summarizeBy: none
+		sourceColumn: EmailAddress
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phone
+		dataType: string
+		lineageTag: 6b5bfeaf-e500-4a71-9ec8-6e77f9da56c8
+		summarizeBy: none
+		sourceColumn: Phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaritalStatus
+		dataType: string
+		lineageTag: 3e4a5a99-f7e2-4ccf-b77f-0f7921177f8f
+		summarizeBy: none
+		sourceColumn: MaritalStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmergencyContactName
+		dataType: string
+		lineageTag: c618df08-c9b9-49ab-a3f4-e06e0661329b
+		summarizeBy: none
+		sourceColumn: EmergencyContactName
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmergencyContactPhone
+		dataType: string
+		lineageTag: 1b48d27e-1a32-4bb2-a34c-b1edd0e86a48
+		summarizeBy: none
+		sourceColumn: EmergencyContactPhone
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalariedFlag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e47342c4-fe21-42bd-a6df-c36e05d43a2b
+		summarizeBy: none
+		sourceColumn: SalariedFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: fd5287ef-c96f-4e6e-90d0-8af6f6558e0e
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column PayFrequency
+		dataType: int64
+		formatString: 0
+		lineageTag: 621f26a2-8856-47a3-8b70-b3b7eade5f0d
+		summarizeBy: sum
+		sourceColumn: PayFrequency
+
+		annotation SummarizationSetBy = Automatic
+
+	column BaseRate
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: f91cb5df-3950-4c5a-9c07-ac03f5e6e4b4
+		summarizeBy: sum
+		sourceColumn: BaseRate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column VacationHours
+		dataType: int64
+		formatString: 0
+		lineageTag: 95b2009d-fcb4-4188-b881-5490f49f5229
+		summarizeBy: sum
+		sourceColumn: VacationHours
+
+		annotation SummarizationSetBy = Automatic
+
+	column SickLeaveHours
+		dataType: int64
+		formatString: 0
+		lineageTag: 4da7ec9c-02a8-4ec0-b4a6-8b8fa909b837
+		summarizeBy: sum
+		sourceColumn: SickLeaveHours
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrentFlag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4cb7d992-ca81-4d6f-b005-e59b2fae4dbe
+		summarizeBy: none
+		sourceColumn: CurrentFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesPersonFlag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 97df99eb-1a0b-4417-8338-eed5190a6d53
+		summarizeBy: none
+		sourceColumn: SalesPersonFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column DepartmentName
+		dataType: string
+		lineageTag: 95d250a7-816e-4d13-b13b-96168a25748f
+		summarizeBy: none
+		sourceColumn: DepartmentName
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8efe5560-7a3d-4e4d-9a49-f09a2483d9c8
+		summarizeBy: none
+		sourceColumn: StartDate
+
+		variation Variation
+			isDefault
+			relationship: 7a8f7d4b-a4b1-41a5-afb4-01341e46d491
+			defaultHierarchy: LocalDateTable_e113c9df-4bd4-421d-9f6f-979e1c0e31a8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EndDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 035682cb-e74f-40d3-bb1c-79c83e4b70e6
+		summarizeBy: none
+		sourceColumn: EndDate
+
+		variation Variation
+			isDefault
+			relationship: 1e6fe397-a01d-4e32-ac58-2140ac2143a4
+			defaultHierarchy: LocalDateTable_180594fe-f2f9-44cf-8d56-bcdd2ce0b50b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Status
+		dataType: string
+		lineageTag: 6e7530cd-39b2-498b-b27a-6c85ae20bc00
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hierarchey = PATH(DimEmployee[EmployeeKey],DimEmployee[ParentEmployeeKey])
+		lineageTag: d946a226-25d0-4be3-91e3-e0d48cd8a6b2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column pathcon = ```
+			
+			/*PATHCONTAINS( 
+			    DimEmployee[Hierarchey], 
+			    MAXX( 
+			        FILTER( 
+			            DimEmployee, 
+			            DimEmployee[EmailAddress] = "ali.aziz@digifloat.com" 
+			    ), 
+			     DimEmployee[EmployeeKey] 
+			    ) 
+			)*/ 
+			 PATHCONTAINS( 
+			    DimEmployee[Hierarchey],294 )
+			
+			```
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ad17b62c-d527-405f-9776-c803fb925d67
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column pathlength = PATHLENGTH(DimEmployee[Hierarchey])
+		formatString: 0
+		lineageTag: 212bd016-50c9-4957-996f-55305bd2bc2b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column HierarchyPath
+		dataType: string
+		lineageTag: f7f9320e-bbb8-4ef7-8136-aaaab4866cf6
+		summarizeBy: none
+		sourceColumn: HierarchyPath
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimEmployee = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("ALI-AZIZ", "AdventureWorksDW2022"),
+				    dbo_DimEmployee = Source{[Schema="dbo",Item="DimEmployee"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(dbo_DimEmployee,{"DimEmployee(EmployeeKey)", "DimEmployee(ParentEmployeeKey)", "DimSalesTerritory", "FactResellerSales", "FactSalesQuota"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Removed Columns","stephen0@adventure-works.com","gulfam@digifloat.com",Replacer.ReplaceText,{"EmailAddress"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","brian3@adventure-works.com","anwaarul.haq@digifloat.com",Replacer.ReplaceText,{"EmailAddress"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","michael9@adventure-works.com","ali.mujtaba@digifloat.com",Replacer.ReplaceText,{"EmailAddress"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2","linda3@adventure-works.com","muhammad.shahbaz@digifloat.com",Replacer.ReplaceText,{"EmailAddress"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value3","amy0@adventure-works.com","ali.aziz@digifloat.com",Replacer.ReplaceText,{"EmailAddress"}),
+				    #"Replaced Value5" = Table.ReplaceValue(#"Replaced Value4","syed0@adventure-works.com","hamza.iqbal@digifloat.com",Replacer.ReplaceText,{"EmailAddress"}),
+				    #"Replaced Value6" = Table.ReplaceValue(#"Replaced Value5","jae0@adventure-works.com","faizan.zahid@digifloat.com",Replacer.ReplaceText,{"EmailAddress"}),
+				    #"Replaced Value7" = Table.ReplaceValue(#"Replaced Value6","ranjit0@adventure-works.com","hamas.nasir@digifloat.com",Replacer.ReplaceText,{"EmailAddress"}),
+				    #"Replaced Value8" = Table.ReplaceValue(#"Replaced Value7","tete0@adventure-works.com","muhammad.usjad@digifloat.com",Replacer.ReplaceText,{"EmailAddress"})
+				in
+				    #"Replaced Value8"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

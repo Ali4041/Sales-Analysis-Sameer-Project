@@ -1,0 +1,82 @@
+table FactSalesQuota
+	lineageTag: 7dcfcc35-3b88-4072-b0b3-7b24927abd7f
+
+	column SalesQuotaKey
+		dataType: int64
+		formatString: 0
+		lineageTag: d2babfae-b787-45a3-b736-6cb1e56a73fb
+		summarizeBy: count
+		sourceColumn: SalesQuotaKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeKey
+		dataType: int64
+		formatString: 0
+		lineageTag: caf34d1a-1dc5-43fd-bbe8-2dd3fc8e0cf9
+		summarizeBy: none
+		sourceColumn: EmployeeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 271d5aad-c221-4619-b3fa-9450537c2bfa
+		summarizeBy: count
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarYear
+		dataType: int64
+		formatString: 0
+		lineageTag: b76a340d-2144-4ef4-bf4f-21cf276cee6d
+		summarizeBy: sum
+		sourceColumn: CalendarYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarQuarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 38ba82af-53a3-4df1-868b-c9a1581e7fd2
+		summarizeBy: sum
+		sourceColumn: CalendarQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesAmountQuota
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 65e195d3-9aab-4369-b81c-9485f459655b
+		summarizeBy: sum
+		sourceColumn: SalesAmountQuota
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column Date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 201bcb3e-1254-4b0f-be89-b9be816fdf63
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactSalesQuota = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("ALI-AZIZ", "AdventureWorksDW2022"),
+				    dbo_FactSalesQuota = Source{[Schema="dbo",Item="FactSalesQuota"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(dbo_FactSalesQuota,{"DimDate", "DimEmployee"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

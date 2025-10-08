@@ -1,0 +1,194 @@
+table DimProduct
+	lineageTag: b78d8c99-afc7-4e1c-80e4-c6c6df510194
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: ff15a365-89b1-40ca-8190-20bc414d6b3e
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductAlternateKey
+		dataType: string
+		lineageTag: 9dbbd29d-9fac-42e2-bbc7-6bb58a9da696
+		summarizeBy: none
+		sourceColumn: ProductAlternateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductSubcategoryKey
+		dataType: string
+		lineageTag: 758be8cb-3f1f-459c-8df8-ef51f5df8de0
+		summarizeBy: none
+		sourceColumn: ProductSubcategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeightUnitMeasureCode
+		dataType: string
+		lineageTag: 60d2a05a-2a7d-4598-80c0-b8313eec9243
+		summarizeBy: none
+		sourceColumn: WeightUnitMeasureCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column SizeUnitMeasureCode
+		dataType: string
+		lineageTag: 6778c9fe-d8f5-4563-93e8-9973b4b3c7df
+		summarizeBy: none
+		sourceColumn: SizeUnitMeasureCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnglishProductName
+		dataType: string
+		lineageTag: ea7dffe1-3dfb-4892-a6e5-8a73e62d5edb
+		summarizeBy: none
+		sourceColumn: EnglishProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'اسم المنتج / Product Name'
+		dataType: string
+		lineageTag: c7b03045-8fae-449e-b5a4-4ad9b6695f52
+		summarizeBy: none
+		sourceColumn: اسم المنتج / Product Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column ListPrice
+		dataType: string
+		lineageTag: 1a6f94d7-6453-4b54-b4d6-8706440e3237
+		summarizeBy: none
+		sourceColumn: ListPrice
+
+		annotation SummarizationSetBy = Automatic
+
+	column Size
+		dataType: string
+		lineageTag: e25cb6f1-a1aa-40bf-b293-46a0fecca0a3
+		summarizeBy: none
+		sourceColumn: Size
+
+		annotation SummarizationSetBy = Automatic
+
+	column SizeRange
+		dataType: string
+		lineageTag: c16d56f6-a2f2-465d-9fa9-26a4d176ac4d
+		summarizeBy: none
+		sourceColumn: SizeRange
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weight
+		dataType: string
+		lineageTag: 767df9e4-837c-4142-a269-d06279bf60a6
+		summarizeBy: none
+		sourceColumn: Weight
+
+		annotation SummarizationSetBy = Automatic
+
+	column DaysToManufacture
+		dataType: int64
+		formatString: 0
+		lineageTag: d7a22038-e60b-4410-a998-192a730e3a37
+		summarizeBy: sum
+		sourceColumn: DaysToManufacture
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductLine
+		dataType: string
+		lineageTag: c0144df9-13c7-4b09-a49e-4ff4d4dc3857
+		summarizeBy: none
+		sourceColumn: ProductLine
+
+		annotation SummarizationSetBy = Automatic
+
+	column DealerPrice
+		dataType: string
+		lineageTag: 431b5161-4efc-4bac-8806-94f28a8c916e
+		summarizeBy: none
+		sourceColumn: DealerPrice
+
+		annotation SummarizationSetBy = Automatic
+
+	column Class
+		dataType: string
+		lineageTag: 35b161b7-27d1-4492-bc5b-573d3edbfcd7
+		summarizeBy: none
+		sourceColumn: Class
+
+		annotation SummarizationSetBy = Automatic
+
+	column Style
+		dataType: string
+		lineageTag: 975797f0-de66-45c5-b6bf-a595177a420e
+		summarizeBy: none
+		sourceColumn: Style
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModelName
+		dataType: string
+		lineageTag: 785eb2da-0104-454f-b304-ec307b6789b0
+		summarizeBy: none
+		sourceColumn: ModelName
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnglishDescription
+		dataType: string
+		lineageTag: 5c4bccd5-4314-4427-b631-61c5f7af8277
+		summarizeBy: none
+		sourceColumn: EnglishDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: afe92491-082e-4160-b61e-eead81de8612
+		summarizeBy: none
+		sourceColumn: StartDate
+
+		variation Variation
+			isDefault
+			relationship: 388c7926-0f7f-4807-b025-a55fce3a0069
+			defaultHierarchy: LocalDateTable_e60be6f8-8a93-4d8a-8639-67df567308da.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column EndDate
+		dataType: string
+		lineageTag: 99a95cc1-88a4-41e0-be6d-8fe2e76910cb
+		summarizeBy: none
+		sourceColumn: EndDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: c5e3a2ac-58a4-4305-9ce2-4f3114ca797f
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimProduct = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\ali.aziz\OneDrive - Digifloat LLC\Power BI Projects\PBI Demo Dashboards Task\PBI Sales Dashboard Data with Arabic.xlsx"), null, true),
+				    DimProduct_Sheet = Source{[Item="DimProduct",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(DimProduct_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ProductKey", Int64.Type}, {"ProductAlternateKey", type text}, {"ProductSubcategoryKey", type text}, {"WeightUnitMeasureCode", type text}, {"SizeUnitMeasureCode", type text}, {"EnglishProductName", type text}, {"اسم المنتج / Product Name", type text}, {"ListPrice", type text}, {"Size", type text}, {"SizeRange", type text}, {"Weight", type text}, {"DaysToManufacture", Int64.Type}, {"ProductLine", type text}, {"DealerPrice", type text}, {"Class", type text}, {"Style", type text}, {"ModelName", type text}, {"EnglishDescription", type text}, {"StartDate", type datetime}, {"EndDate", type text}, {"Status", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,108 @@
+table DimGeography
+	lineageTag: 3d32e76a-8764-413d-9ded-e4d812d81d0a
+
+	column GeographyKey
+		dataType: int64
+		formatString: 0
+		lineageTag: cc1f9a9f-a2b8-4c0d-a3b3-67dbac95969e
+		summarizeBy: none
+		sourceColumn: GeographyKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 9deeb8c4-0722-4e9d-8198-fdc500907549
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'مدينة / City'
+		dataType: string
+		lineageTag: 61cbffd7-7f42-473a-88fc-1a7a2a833dbc
+		summarizeBy: none
+		sourceColumn: مدينة / City
+
+		annotation SummarizationSetBy = Automatic
+
+	column StateProvinceCode
+		dataType: string
+		lineageTag: 0cf5ba34-f8f1-4e29-9d85-ca33e3c65a3d
+		summarizeBy: none
+		sourceColumn: StateProvinceCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column StateProvinceName
+		dataType: string
+		lineageTag: 04c485d0-61d1-43e1-b4e0-9407b8513c3e
+		summarizeBy: none
+		sourceColumn: StateProvinceName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'اسم مقاطعة الولاية / State Province Name'
+		dataType: string
+		lineageTag: 80b9f6d7-2c39-4ddc-b531-cd8c61962d2f
+		summarizeBy: none
+		sourceColumn: اسم مقاطعة الولاية / State Province Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryRegionCode
+		dataType: string
+		lineageTag: 77223aa7-f032-41f2-92e6-5ea70b273280
+		summarizeBy: none
+		sourceColumn: CountryRegionCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnglishCountryRegionName
+		dataType: string
+		lineageTag: 4dffdbd0-c389-4ea2-adb5-98d74ce86fe3
+		summarizeBy: none
+		sourceColumn: EnglishCountryRegionName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'اسم المنطقة البلد / Country Name'
+		dataType: string
+		lineageTag: 7501337e-0b36-4dcb-9985-2f9fb7d8f34f
+		summarizeBy: none
+		sourceColumn: اسم المنطقة البلد / Country Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesTerritoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 55a664a5-c4c2-4fae-8bcd-2b68c02b222d
+		summarizeBy: count
+		sourceColumn: SalesTerritoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column IpAddressLocator
+		dataType: string
+		lineageTag: f98e9e8d-6c32-44f9-8382-bc50f0034a50
+		summarizeBy: none
+		sourceColumn: IpAddressLocator
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimGeography = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\ali.aziz\OneDrive - Digifloat LLC\Power BI Projects\PBI Demo Dashboards Task\PBI Sales Dashboard Data with Arabic.xlsx"), null, true),
+				    DimGeography_Sheet = Source{[Item="DimGeography",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(DimGeography_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"GeographyKey", Int64.Type}, {"City", type text}, {"مدينة / City", type text}, {"StateProvinceCode", type text}, {"StateProvinceName", type text}, {"اسم مقاطعة الولاية / State Province Name", type text}, {"CountryRegionCode", type text}, {"EnglishCountryRegionName", type text}, {"اسم المنطقة البلد / Country Name", type text}, {"SalesTerritoryKey", Int64.Type}, {"IpAddressLocator", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

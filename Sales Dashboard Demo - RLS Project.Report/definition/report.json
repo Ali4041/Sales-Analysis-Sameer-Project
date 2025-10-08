@@ -1,0 +1,109 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.0.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY24SU02",
+      "reportVersionAtImport": {
+        "visual": "1.8.89",
+        "report": "2.0.89",
+        "page": "1.3.89"
+      },
+      "type": "SharedResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY24SU02",
+          "path": "BaseThemes/CY24SU02.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "growth7168142871434782.png",
+          "path": "growth7168142871434782.png",
+          "type": "Image"
+        },
+        {
+          "name": "order_quantity7126471885923988.png",
+          "path": "order_quantity7126471885923988.png",
+          "type": "Image"
+        },
+        {
+          "name": "salesamountt12084684631215148.png",
+          "path": "salesamountt12084684631215148.png",
+          "type": "Image"
+        },
+        {
+          "name": "customer5998158830780043.png",
+          "path": "customer5998158830780043.png",
+          "type": "Image"
+        },
+        {
+          "name": "filter_413129860629857393.png",
+          "path": "filter_413129860629857393.png",
+          "type": "Image"
+        },
+        {
+          "name": "Page_14544567762567149.png",
+          "path": "Page_14544567762567149.png",
+          "type": "Image"
+        },
+        {
+          "name": "Page_2929502820725846.png",
+          "path": "Page_2929502820725846.png",
+          "type": "Image"
+        },
+        {
+          "name": "Filter_Off3485186408540759.png",
+          "path": "Filter_Off3485186408540759.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

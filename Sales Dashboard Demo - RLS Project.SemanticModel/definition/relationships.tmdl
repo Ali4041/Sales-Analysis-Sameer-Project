@@ -1,0 +1,151 @@
+relationship bc8c9ad1-86d3-4a49-9d6f-a7dc80087387
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimCustomer.BirthDate
+	toColumn: LocalDateTable_c061d47c-d95b-4d9d-bc84-bbf285161315.Date
+
+relationship 527334ed-46a6-4919-8807-517fda39c3c2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimCustomer.DateFirstPurchase
+	toColumn: LocalDateTable_308640f2-97b4-48e0-aa66-e056ef3d1de5.Date
+
+relationship f1c672ca-baa7-4ffc-9f66-0d3773cf1336
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.FullDateAlternateKey
+	toColumn: LocalDateTable_0fa69d23-37f2-4a3d-bcb2-18593f45e2a4.Date
+
+relationship 388c7926-0f7f-4807-b025-a55fce3a0069
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimProduct.StartDate
+	toColumn: LocalDateTable_e60be6f8-8a93-4d8a-8639-67df567308da.Date
+
+relationship 6c59d27c-25c8-4533-a188-d799bf6488a1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimPromotion.StartDate
+	toColumn: LocalDateTable_9fd273a6-b15a-4ce8-862f-e52b49f66432.Date
+
+relationship e3d68898-4fa4-4640-840b-6aebfce3a6af
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimPromotion.EndDate
+	toColumn: LocalDateTable_b95af7ec-ccca-4ba8-aac6-f30400c5c523.Date
+
+relationship 4d0d4a08-71b2-462b-af96-2e0ea751c3b0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactInternetSales.ShipDate
+	toColumn: LocalDateTable_25cb9c3c-136e-4e6e-9bfa-ffcba8a1ea0c.Date
+
+relationship b74caa65-ae61-4460-9a1b-eb7d106ace43
+	fromColumn: FactInternetSales.CustomerKey
+	toColumn: DimCustomer.CustomerKey
+
+relationship ebca1386-b0ef-4bbb-bf2b-53de881007da
+	fromColumn: FactInternetSales.OrderDate
+	toColumn: DimDate.FullDateAlternateKey
+
+relationship 92860601-219d-4682-95dd-206485ac90f5
+	fromColumn: FactInternetSales.ProductKey
+	toColumn: DimProduct.ProductKey
+
+relationship 37e1b875-587d-4c35-b27c-349104ecc6d8
+	fromColumn: DimProductSubCategory.ProductCategoryKey
+	toColumn: DimProductCategory.ProductCategoryKey
+
+relationship ccc93b76-36e3-4d8f-81c9-32815086bcc4
+	fromColumn: DimProduct.ProductSubcategoryKey
+	toColumn: DimProductSubCategory.ProductSubcategoryKey
+
+relationship a44c0a06-96e6-4d4d-bd97-2c220c545fc4
+	fromColumn: FactInternetSales.PromotionKey
+	toColumn: DimPromotion.PromotionAlternateKey
+
+relationship dde996aa-c612-4d40-bdd7-84116707afae
+	fromColumn: DimCustomer.GeographyKey
+	toColumn: DimGeography.GeographyKey
+
+relationship 71aefdb2-4dc8-4ab9-8af2-0aa70829e80b
+	fromColumn: FactInternetSales.SalesTerritoryKey
+	toColumn: DimSalesTerritory.SalesTerritoryKey
+
+relationship 22e76e25-b931-41a4-bd6f-ff3e41bfbd21
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactResellerSales.ShipDate
+	toColumn: LocalDateTable_247dd71c-c361-45fa-adb6-8b2b2c7c7ab6.Date
+
+relationship 538ac88a-b14e-4755-8031-49c0c654daf9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimEmployee.HireDate
+	toColumn: LocalDateTable_65288133-57a8-433a-89fd-d133994b4168.Date
+
+relationship 0a0bb32b-9c4a-4530-9d3c-e5f889626baf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimEmployee.BirthDate
+	toColumn: LocalDateTable_32c20bb6-22b9-4dff-aeb8-ecf693b2b7ff.Date
+
+relationship 7a8f7d4b-a4b1-41a5-afb4-01341e46d491
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimEmployee.StartDate
+	toColumn: LocalDateTable_e113c9df-4bd4-421d-9f6f-979e1c0e31a8.Date
+
+relationship 1e6fe397-a01d-4e32-ac58-2140ac2143a4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimEmployee.EndDate
+	toColumn: LocalDateTable_180594fe-f2f9-44cf-8d56-bcdd2ce0b50b.Date
+
+relationship fd0ebb37-6fca-406a-a0dc-8ce47be1f0f1
+	fromColumn: FactSalesQuota.EmployeeKey
+	toColumn: DimEmployee.EmployeeKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 4c7e223c-1490-44a7-8122-934788d030ca
+	fromColumn: FactResellerSales.EmployeeKey
+	toColumn: DimEmployee.EmployeeKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship edff4c0b-dfbc-4623-9336-286e71d824e1
+	fromColumn: FactResellerSales.ResellerKey
+	toColumn: DimReseller.ResellerKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship ae724275-d8b7-404b-97df-515625fdc9cd
+	fromColumn: FactResellerSales.ProductKey
+	toColumn: DimProduct.ProductKey
+
+relationship 9efcf2d6-c4b4-4b48-b98b-62c3996edf06
+	fromColumn: FactResellerSales.OrderDate
+	toColumn: DimDate.FullDateAlternateKey
+
+relationship fb921a10-f033-487b-92cf-9fd69d2b9cc5
+	fromColumn: FactSalesQuota.Date
+	toColumn: DimDate.FullDateAlternateKey
+
+relationship 1f964f47-9f56-4448-b754-2d5d7d77b516
+	fromColumn: FactResellerSales.PromotionKey
+	toColumn: DimPromotion.PromotionAlternateKey
+
+relationship 7b97d1b3-8978-439c-9b04-dc0db875643c
+	fromColumn: FactResellerSales.SalesTerritoryKey
+	toColumn: DimSalesTerritory.SalesTerritoryAlternateKey
+
+relationship fadea245-f8ad-496d-81d7-5e0c649399c2
+	fromColumn: DimReseller.GeographyKey
+	toColumn: DimGeography.GeographyKey
+
+relationship 79eb8095-f770-4daa-b1ef-89dcb296451b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dim_DueDate.Dim_DueDate
+	toColumn: LocalDateTable_ddef39b2-640d-4b71-a722-4c41f30be49b.Date
+
+relationship dd764227-6ec9-4131-9fbd-e6337b6923c8
+	fromColumn: FactInternetSales.DueDate
+	toColumn: Dim_DueDate.Dim_DueDate
+
+relationship 7ae72194-ede9-4d7e-bbac-ea6085ce84af
+	fromColumn: FactResellerSales.DueDate
+	toColumn: Dim_DueDate.Dim_DueDate
+
+relationship 3ade9057-8f6c-72e7-f1d8-7f70587b13af
+	fromColumn: DimSalesTerritory.SalesTerritoryKey
+	toColumn: User_Territory.Column1
+

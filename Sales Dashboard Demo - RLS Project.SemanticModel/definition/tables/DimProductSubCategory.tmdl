@@ -1,0 +1,61 @@
+table DimProductSubCategory
+	lineageTag: f88bb707-d331-4b07-81da-00682b19021e
+
+	column ProductSubcategoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 7cdb821e-0c08-447b-adf2-2c991b0b1b9f
+		summarizeBy: none
+		sourceColumn: ProductSubcategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductSubcategoryAlternateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c782020-4b82-4526-801a-0f8147efc15f
+		summarizeBy: count
+		sourceColumn: ProductSubcategoryAlternateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnglishProductSubcategoryName
+		dataType: string
+		lineageTag: 7b54e0b8-f322-47ba-8c41-4de4ccb345f7
+		summarizeBy: none
+		sourceColumn: EnglishProductSubcategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'اسم الفئة الفرعية للمنتج / Product SubCategory Name'
+		dataType: string
+		lineageTag: c204ba75-5130-45bb-b9a8-8a415f17e8da
+		summarizeBy: none
+		sourceColumn: اسم الفئة الفرعية للمنتج / Product SubCategory Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductCategoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: cc75c740-9d1c-4490-9542-61f8c9572fe2
+		summarizeBy: none
+		sourceColumn: ProductCategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimProductSubCategory = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\ali.aziz\OneDrive - Digifloat LLC\Power BI Projects\PBI Demo Dashboards Task\PBI Sales Dashboard Data with Arabic.xlsx"), null, true),
+				    DimProductSubCategory_Sheet = Source{[Item="DimProductSubCategory",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(DimProductSubCategory_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ProductSubcategoryKey", Int64.Type}, {"ProductSubcategoryAlternateKey", Int64.Type}, {"EnglishProductSubcategoryName", type text}, {"اسم الفئة الفرعية للمنتج / Product SubCategory Name", type text}, {"ProductCategoryKey", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

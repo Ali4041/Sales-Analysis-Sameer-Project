@@ -1,0 +1,18 @@
+role Terrirtoy
+	modelPermission: read
+
+	tablePermission User_Territory = User_Territory[email] = USERPRINCIPALNAME()
+
+	tablePermission DimEmployee = ```
+			DimEmployee[EmployeeKey] IN 
+			SELECTCOLUMNS( 
+			    FILTER( 
+			        DimEmployee,
+			        DimEmployee[EmailAddress] = USERPRINCIPALNAME()
+			    ),
+			    "employeeKey", DimEmployee[EmployeeKey]
+			)
+			```
+
+	annotation PBI_Id = 8cd8e9f7b4f14e98b004edee89de57a4
+

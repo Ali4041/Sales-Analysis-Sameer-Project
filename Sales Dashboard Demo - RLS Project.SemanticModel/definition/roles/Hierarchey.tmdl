@@ -1,0 +1,18 @@
+role Hierarchey
+	modelPermission: read
+
+	tablePermission DimEmployee = ```
+			PATHCONTAINS( 
+			    DimEmployee[Hierarchey], 
+			    MAXX( 
+			        FILTER( 
+			            DimEmployee, 
+			            DimEmployee[EmailAddress] = USERPRINCIPALNAME() 
+			        ), 
+			        DimEmployee[EmployeeKey] 
+			    ) 
+			)
+			```
+
+	annotation PBI_Id = a55ad678172045cdb362b853b0c9185a
+

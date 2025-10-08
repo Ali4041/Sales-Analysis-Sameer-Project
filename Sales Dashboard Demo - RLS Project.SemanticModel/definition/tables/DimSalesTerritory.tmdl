@@ -1,0 +1,68 @@
+table DimSalesTerritory
+	lineageTag: 172b0314-557d-4160-b771-46a04e1cab65
+
+	column SalesTerritoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b8824b5-b621-4c80-97a0-95c8f26d5228
+		summarizeBy: none
+		sourceColumn: SalesTerritoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesTerritoryAlternateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: a75e9d28-17fa-4145-93f1-d520b8b39fcc
+		summarizeBy: none
+		sourceColumn: SalesTerritoryAlternateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesTerritoryRegion
+		dataType: string
+		lineageTag: a648db23-165b-49e3-98e7-655b1af20db2
+		summarizeBy: none
+		sourceColumn: SalesTerritoryRegion
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesTerritoryCountry
+		dataType: string
+		lineageTag: 587efb76-9823-4457-8364-3e708b9aa139
+		summarizeBy: none
+		sourceColumn: SalesTerritoryCountry
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'بلد منطقة المبيعات / Country'
+		dataType: string
+		lineageTag: 32418f82-72f7-4d21-8b78-da3abb55f8d8
+		summarizeBy: none
+		sourceColumn: بلد منطقة المبيعات / Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesTerritoryGroup
+		dataType: string
+		lineageTag: 32514ddb-e6f8-4baf-9b76-537bc742b45d
+		summarizeBy: none
+		sourceColumn: SalesTerritoryGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimSalesTerritory = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\ali.aziz\OneDrive - Digifloat LLC\Power BI Projects\PBI Demo Dashboards Task\PBI Sales Dashboard Data with Arabic.xlsx"), null, true),
+				    DimSalesTerritory_Sheet = Source{[Item="DimSalesTerritory",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(DimSalesTerritory_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"SalesTerritoryKey", Int64.Type}, {"SalesTerritoryAlternateKey", Int64.Type}, {"SalesTerritoryRegion", type text}, {"SalesTerritoryCountry", type text}, {"بلد منطقة المبيعات / Country", type text}, {"SalesTerritoryGroup", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

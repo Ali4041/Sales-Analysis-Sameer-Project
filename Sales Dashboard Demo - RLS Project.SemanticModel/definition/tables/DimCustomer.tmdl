@@ -1,0 +1,258 @@
+table DimCustomer
+	lineageTag: d7b11356-97a9-4fed-b74b-9ae1d08f25c7
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ffe3fe4-2ccf-4b97-81e8-e12001442b95
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column GeographyKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 1df5dda8-1aca-4ce0-a430-287ab6cad5fe
+		summarizeBy: none
+		sourceColumn: GeographyKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerAlternateKey
+		dataType: string
+		lineageTag: ba3e8061-3b04-4bce-9f65-bb6aa56a77e8
+		summarizeBy: none
+		sourceColumn: CustomerAlternateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Title
+		dataType: string
+		lineageTag: 2df2320b-0f9e-4a78-9aba-15dcd44a4d73
+		summarizeBy: none
+		sourceColumn: Title
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstName
+		dataType: string
+		lineageTag: 5fe9c585-d47b-452d-b567-55eb762d2256
+		summarizeBy: none
+		sourceColumn: FirstName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'الاسم الأول / First Name'
+		dataType: string
+		lineageTag: 10336b06-f85a-4976-955e-755090fb5e04
+		summarizeBy: none
+		sourceColumn: الاسم الأول / First Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastName
+		dataType: string
+		lineageTag: 57d89870-dbd4-4cda-8280-5a61bded6eeb
+		summarizeBy: none
+		sourceColumn: LastName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'اسم العائلة / Last Name'
+		dataType: string
+		lineageTag: cd834942-2a88-4849-baf9-af7448458f7c
+		summarizeBy: none
+		sourceColumn: اسم العائلة / Last Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column NameStyle
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 50ae0aa6-c2d7-4721-8ffe-fdaf36fea7f0
+		summarizeBy: none
+		sourceColumn: NameStyle
+
+		annotation SummarizationSetBy = Automatic
+
+	column BirthDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a00d258f-e977-418b-b1a5-1da2db19a59b
+		summarizeBy: none
+		sourceColumn: BirthDate
+
+		variation Variation
+			isDefault
+			relationship: bc8c9ad1-86d3-4a49-9d6f-a7dc80087387
+			defaultHierarchy: LocalDateTable_c061d47c-d95b-4d9d-bc84-bbf285161315.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MaritalStatus
+		dataType: string
+		lineageTag: e1bfdbcc-2d36-441c-a495-a9bcf4fa2508
+		summarizeBy: none
+		sourceColumn: MaritalStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column Suffix
+		dataType: string
+		lineageTag: fec28f4a-75fb-43b5-8acd-e6ea2b574127
+		summarizeBy: none
+		sourceColumn: Suffix
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 060bd8d1-a294-4915-a9aa-c9f1ff64bb00
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmailAddress
+		dataType: string
+		lineageTag: ffb83081-3e79-4bd8-a9e5-fb9ed4ea8e55
+		summarizeBy: none
+		sourceColumn: EmailAddress
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearlyIncome
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a6df916-4a84-49a3-9479-f46d01c2470e
+		summarizeBy: sum
+		sourceColumn: YearlyIncome
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalChildren
+		dataType: int64
+		formatString: 0
+		lineageTag: 85796964-0a51-4845-9030-a5d42767fde8
+		summarizeBy: sum
+		sourceColumn: TotalChildren
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumberChildrenAtHome
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c6aca6d-6274-472a-8cea-158bd99171fe
+		summarizeBy: sum
+		sourceColumn: NumberChildrenAtHome
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnglishEducation
+		dataType: string
+		lineageTag: ed4ccbae-8ee0-4be1-8858-6c1be24c7ac7
+		summarizeBy: none
+		sourceColumn: EnglishEducation
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnglishOccupation
+		dataType: string
+		lineageTag: c0011a76-3008-465e-a012-67af8d3ea63a
+		summarizeBy: none
+		sourceColumn: EnglishOccupation
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'إشغال / Occupation'
+		dataType: string
+		lineageTag: c483d946-ab2e-473c-b698-1d8d65e4c10a
+		summarizeBy: none
+		sourceColumn: إشغال / Occupation
+
+		annotation SummarizationSetBy = Automatic
+
+	column HouseOwnerFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a460bee-e334-463e-9163-0472685202b8
+		summarizeBy: sum
+		sourceColumn: HouseOwnerFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumberCarsOwned
+		dataType: int64
+		formatString: 0
+		lineageTag: 3670b645-5f16-4183-90d7-ae474a0e56bc
+		summarizeBy: sum
+		sourceColumn: NumberCarsOwned
+
+		annotation SummarizationSetBy = Automatic
+
+	column AddressLine1
+		dataType: string
+		lineageTag: 3584242f-97d4-467b-a11e-f1e0476924db
+		summarizeBy: none
+		sourceColumn: AddressLine1
+
+		annotation SummarizationSetBy = Automatic
+
+	column AddressLine2
+		dataType: string
+		lineageTag: da38e9d4-9920-44df-b684-66741e388d31
+		summarizeBy: none
+		sourceColumn: AddressLine2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phone
+		dataType: string
+		lineageTag: c73a9182-e5da-434b-9dc2-aa529cca09e6
+		summarizeBy: none
+		sourceColumn: Phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateFirstPurchase
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ce197164-e588-4481-9955-f8a063fddc91
+		summarizeBy: none
+		sourceColumn: DateFirstPurchase
+
+		variation Variation
+			isDefault
+			relationship: 527334ed-46a6-4919-8807-517fda39c3c2
+			defaultHierarchy: LocalDateTable_308640f2-97b4-48e0-aa66-e056ef3d1de5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CommuteDistance
+		dataType: string
+		lineageTag: ae2d360e-0188-417a-91d4-c56548b0eedf
+		summarizeBy: none
+		sourceColumn: CommuteDistance
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCustomer = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\ali.aziz\OneDrive - Digifloat LLC\Power BI Projects\PBI Demo Dashboards Task\PBI Sales Dashboard Data with Arabic.xlsx"), null, true),
+				    DimCustomer_Sheet = Source{[Item="DimCustomer",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(DimCustomer_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CustomerKey", Int64.Type}, {"GeographyKey", Int64.Type}, {"CustomerAlternateKey", type text}, {"Title", type any}, {"FirstName", type text}, {"الاسم الأول / First Name", type text}, {"LastName", type text}, {"اسم العائلة / Last Name", type text}, {"NameStyle", type logical}, {"BirthDate", type date}, {"MaritalStatus", type text}, {"Suffix", type any}, {"Gender", type text}, {"EmailAddress", type text}, {"YearlyIncome", Int64.Type}, {"TotalChildren", Int64.Type}, {"NumberChildrenAtHome", Int64.Type}, {"EnglishEducation", type text}, {"EnglishOccupation", type text}, {"إشغال / Occupation", type text}, {"HouseOwnerFlag", Int64.Type}, {"NumberCarsOwned", Int64.Type}, {"AddressLine1", type text}, {"AddressLine2", type any}, {"Phone", type text}, {"DateFirstPurchase", type date}, {"CommuteDistance", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

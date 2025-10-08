@@ -1,0 +1,151 @@
+table Dim_DueDate
+	lineageTag: 8a233be8-7b70-4f57-8a41-cccb94492104
+
+	column DateKey
+		formatString: 0
+		lineageTag: 087e0557-20cb-45cf-af7f-53ef522874d1
+		summarizeBy: count
+		isNameInferred
+		sourceColumn: DimDate[DateKey]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dim_DueDate
+		formatString: General Date
+		lineageTag: 6550af8c-e27c-4114-a778-e70d7ed8c5ce
+		summarizeBy: none
+		sourceColumn: DimDate[FullDateAlternateKey]
+
+		variation Variation
+			isDefault
+			relationship: 79eb8095-f770-4daa-b1ef-89dcb296451b
+			defaultHierarchy: LocalDateTable_ddef39b2-640d-4b71-a722-4c41f30be49b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayNumberOfWeek
+		formatString: 0
+		lineageTag: d2af60f5-5ee1-4aa4-8c00-ef55c9b35d11
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: DimDate[DayNumberOfWeek]
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnglishDayNameOfWeek
+		lineageTag: c80f14e8-d509-458f-89b2-4e34f196d187
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: DimDate[EnglishDayNameOfWeek]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'يوم \ Day'
+		lineageTag: 11119386-4a18-4d5e-8223-2f6c76bc8cba
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: DimDate[يوم \ Day]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayNumberOfMonth
+		formatString: 0
+		lineageTag: 70c98949-497d-4bee-8074-cec9b0667700
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: DimDate[DayNumberOfMonth]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayNumberOfYear
+		formatString: 0
+		lineageTag: 265bf01f-7f10-450b-a1d7-93b1ac4791f7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: DimDate[DayNumberOfYear]
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekNumberOfYear
+		formatString: 0
+		lineageTag: 30890614-34a7-4996-b6cb-21599a095f97
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: DimDate[WeekNumberOfYear]
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnglishMonthName
+		lineageTag: 69ee7157-0134-4a74-b519-72c51e0bc34a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: DimDate[EnglishMonthName]
+		sortByColumn: MonthNumberOfYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name /اسم الشهر'
+		lineageTag: 86328e2c-a04d-4b61-b11e-2ea96f3edc3a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: DimDate[Month Name /اسم الشهر]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNumberOfYear
+		formatString: 0
+		lineageTag: d61cfa08-cbe7-4238-9e70-3b2ebcf06bf4
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: DimDate[MonthNumberOfYear]
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarQuarter
+		formatString: 0
+		lineageTag: 8702fcaa-e8eb-48dc-b748-59f8787f8d0e
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: DimDate[CalendarQuarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Due_CalendarYear
+		formatString: 0
+		lineageTag: ef072199-7fa1-401d-a9ae-25898af2aa79
+		summarizeBy: sum
+		sourceColumn: DimDate[Order Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarSemester
+		formatString: 0
+		lineageTag: 1f291426-4019-4bc0-8ba8-488cd70bed6a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: DimDate[CalendarSemester]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthYear
+		lineageTag: 2e871a6f-5769-411f-8ef2-4fa0669acf70
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: DimDate[MonthYear]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthYearSorter
+		lineageTag: cbcdec89-eb90-4bcf-b97f-da2551ce9299
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: DimDate[MonthYearSorter]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_DueDate = calculated
+		mode: import
+		source = DimDate
+
+	annotation PBI_Id = a5917d9f235a48fdad5a0d5dc080d706
+

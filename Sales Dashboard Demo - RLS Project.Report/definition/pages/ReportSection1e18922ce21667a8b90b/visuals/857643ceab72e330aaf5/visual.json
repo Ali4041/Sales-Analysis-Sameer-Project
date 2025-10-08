@@ -1,0 +1,129 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "857643ceab72e330aaf5",
+  "position": {
+    "x": 9.6055210305030236,
+    "y": 219.5547664114977,
+    "z": 1000,
+    "height": 458.32057488400142,
+    "width": 813.72485301261338,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "FullDateAlternateKey"
+                }
+              },
+              "queryRef": "DimDate.FullDateAlternateKey",
+              "nativeQueryRef": "FullDateAlternateKey"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "All Measures"
+                    }
+                  },
+                  "Property": "Full Month Sales on all dates"
+                }
+              },
+              "queryRef": "All Measures.Sales MTD",
+              "nativeQueryRef": "Full Month Sales on all dates"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "All Measures"
+                    }
+                  },
+                  "Property": "Sales Amount"
+                }
+              },
+              "queryRef": "All Measures.Sales Amount",
+              "nativeQueryRef": "Sales Amount"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "All Measures"
+                    }
+                  },
+                  "Property": "MTD Sales custom"
+                }
+              },
+              "queryRef": "All Measures.MTD Sales custom",
+              "nativeQueryRef": "MTD Sales custom"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimDate"
+                  }
+                },
+                "Property": "FullDateAlternateKey"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "209.18877967531952D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "All Measures.Sales MTD"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "116.69990222693184D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "All Measures.Sales Amount"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

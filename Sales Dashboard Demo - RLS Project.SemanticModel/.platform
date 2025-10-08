@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Sales Dashboard Demo - RLS Project"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0b87e057-45cc-4ac7-91d5-0daa8617e59d"
+  }
+}

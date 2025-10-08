@@ -1,0 +1,169 @@
+table DimDate
+	lineageTag: fe1451ce-326f-42ca-967f-0726769450b3
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 309e991a-03b6-46ea-a148-9dd6c780873b
+		summarizeBy: count
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FullDateAlternateKey
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1702d76b-7a77-4e74-b08d-a68e51801038
+		summarizeBy: none
+		sourceColumn: FullDateAlternateKey
+
+		variation Variation
+			isDefault
+			relationship: f1c672ca-baa7-4ffc-9f66-0d3773cf1336
+			defaultHierarchy: LocalDateTable_0fa69d23-37f2-4a3d-bcb2-18593f45e2a4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DayNumberOfWeek
+		dataType: int64
+		formatString: 0
+		lineageTag: 2cbcc9b5-6966-40fe-829e-4365406c630a
+		summarizeBy: sum
+		sourceColumn: DayNumberOfWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnglishDayNameOfWeek
+		dataType: string
+		lineageTag: 72433023-ec01-46fc-9433-750cff7ed59c
+		summarizeBy: none
+		sourceColumn: EnglishDayNameOfWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'يوم \ Day'
+		dataType: string
+		lineageTag: 95836c8e-70fc-4751-966e-a8f4f8ba4196
+		summarizeBy: none
+		sourceColumn: يوم \ Day
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayNumberOfMonth
+		dataType: int64
+		formatString: 0
+		lineageTag: b7e89e9c-7087-4593-bf05-6f2dadfd80bb
+		summarizeBy: sum
+		sourceColumn: DayNumberOfMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayNumberOfYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 90061cb9-9a94-449c-a7cd-278f22595aa1
+		summarizeBy: sum
+		sourceColumn: DayNumberOfYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekNumberOfYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b4cb113-2a3a-4d98-a1fb-a8ce21463638
+		summarizeBy: sum
+		sourceColumn: WeekNumberOfYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnglishMonthName
+		dataType: string
+		lineageTag: 3e58a617-81c2-4b28-aedf-60dd80ab64f3
+		summarizeBy: none
+		sourceColumn: EnglishMonthName
+		sortByColumn: MonthNumberOfYear
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name /اسم الشهر'
+		dataType: string
+		lineageTag: 8821a8dc-a2de-4811-9ec0-31d7231fc5a3
+		summarizeBy: none
+		sourceColumn: Month Name /اسم الشهر
+		sortByColumn: MonthNumberOfYear
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNumberOfYear
+		dataType: int64
+		formatString: 0
+		lineageTag: d72689bd-a43c-4363-a9fa-cb103ad4e77b
+		summarizeBy: sum
+		sourceColumn: MonthNumberOfYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarQuarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 7950d505-9773-48a0-be1e-9b0fc0ad587e
+		summarizeBy: sum
+		sourceColumn: CalendarQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1564847b-9de9-4fda-ab9e-99a917e51414
+		summarizeBy: sum
+		sourceColumn: Order Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarSemester
+		dataType: int64
+		formatString: 0
+		lineageTag: ba799ad0-2ad9-4b58-9453-c8f189780b59
+		summarizeBy: sum
+		sourceColumn: CalendarSemester
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthYear = FORMAT ( [FullDateAlternateKey], "MMM" ) & " " &FORMAT ( [FullDateAlternateKey], "YY" )
+		lineageTag: 35b409cc-8c26-448f-9fd2-f6401383c79b
+		summarizeBy: none
+		sortByColumn: MonthYearSorter
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthYearSorter = FORMAT ( DimDate[FullDateAlternateKey], "YY" )&FORMAT ( DimDate[FullDateAlternateKey], "MM" )
+		lineageTag: 1abf437a-ee82-4aed-89d7-bbd541280cbc
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\ali.aziz\OneDrive - Digifloat LLC\Power BI Projects\PBI Demo Dashboards Task\PBI Sales Dashboard Data with Arabic.xlsx"), null, true),
+				    DimDate_Sheet = Source{[Item="DimDate",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(DimDate_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"DateKey", Int64.Type}, {"FullDateAlternateKey", type date}, {"DayNumberOfWeek", Int64.Type}, {"EnglishDayNameOfWeek", type text}, {"يوم \ Day", type text}, {"DayNumberOfMonth", Int64.Type}, {"DayNumberOfYear", Int64.Type}, {"WeekNumberOfYear", Int64.Type}, {"EnglishMonthName", type text}, {"Month Name /اسم الشهر", type text}, {"MonthNumberOfYear", Int64.Type}, {"CalendarQuarter", Int64.Type}, {"CalendarYear", Int64.Type}, {"CalendarSemester", Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"CalendarYear", "Order Year"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

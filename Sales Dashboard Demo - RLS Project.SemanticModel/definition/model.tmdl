@@ -1,0 +1,52 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DimCustomer","DimDate","DimProduct","DimGeography","DimProductSubCategory","DimProductCategory","DimPromotion","DimSalesTerritory","FactInternetSales","All Measures","FactSalesQuota","FactResellerSales","DimReseller","DimEmployee","User_Territory"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation __TEdtr = 1
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","DevMode"]
+
+ref table DimCustomer
+ref table DateTableTemplate_02bdea60-61d2-4776-b905-e4b7f6d34e74
+ref table LocalDateTable_c061d47c-d95b-4d9d-bc84-bbf285161315
+ref table LocalDateTable_308640f2-97b4-48e0-aa66-e056ef3d1de5
+ref table DimDate
+ref table LocalDateTable_0fa69d23-37f2-4a3d-bcb2-18593f45e2a4
+ref table DimGeography
+ref table DimProduct
+ref table LocalDateTable_e60be6f8-8a93-4d8a-8639-67df567308da
+ref table DimProductSubCategory
+ref table DimProductCategory
+ref table DimPromotion
+ref table LocalDateTable_9fd273a6-b15a-4ce8-862f-e52b49f66432
+ref table LocalDateTable_b95af7ec-ccca-4ba8-aac6-f30400c5c523
+ref table DimSalesTerritory
+ref table FactInternetSales
+ref table LocalDateTable_25cb9c3c-136e-4e6e-9bfa-ffcba8a1ea0c
+ref table 'All Measures'
+ref table FactSalesQuota
+ref table FactResellerSales
+ref table LocalDateTable_247dd71c-c361-45fa-adb6-8b2b2c7c7ab6
+ref table DimReseller
+ref table DimEmployee
+ref table LocalDateTable_65288133-57a8-433a-89fd-d133994b4168
+ref table LocalDateTable_32c20bb6-22b9-4dff-aeb8-ecf693b2b7ff
+ref table LocalDateTable_e113c9df-4bd4-421d-9f6f-979e1c0e31a8
+ref table LocalDateTable_180594fe-f2f9-44cf-8d56-bcdd2ce0b50b
+ref table Dim_DueDate
+ref table LocalDateTable_ddef39b2-640d-4b71-a722-4c41f30be49b
+ref table User_Territory
+
+ref role Hierarchey
+ref role Terrirtoy
+
+ref cultureInfo en-US
+

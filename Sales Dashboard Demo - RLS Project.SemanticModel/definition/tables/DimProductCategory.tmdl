@@ -1,0 +1,52 @@
+table DimProductCategory
+	lineageTag: 44faacf4-5721-472e-a252-3aee0e5ad434
+
+	column ProductCategoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 327abe2c-f395-46a5-b71d-c48734db5aad
+		summarizeBy: none
+		sourceColumn: ProductCategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductCategoryAlternateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: a544e89c-2663-47e7-b7ef-dd16c3cd8fb3
+		summarizeBy: none
+		sourceColumn: ProductCategoryAlternateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnglishProductCategoryName
+		dataType: string
+		lineageTag: 92309162-3354-4aaa-9be7-d6c6ed018213
+		summarizeBy: none
+		sourceColumn: EnglishProductCategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'اسم فئة المنتج / Product Category Name'
+		dataType: string
+		lineageTag: 9936c9c7-3993-4293-a8e1-03672edb004a
+		summarizeBy: none
+		sourceColumn: اسم فئة المنتج / Product Category Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimProductCategory = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\ali.aziz\OneDrive - Digifloat LLC\Power BI Projects\PBI Demo Dashboards Task\PBI Sales Dashboard Data with Arabic.xlsx"), null, true),
+				    DimProductCategory_Sheet = Source{[Item="DimProductCategory",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(DimProductCategory_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ProductCategoryKey", Int64.Type}, {"ProductCategoryAlternateKey", Int64.Type}, {"EnglishProductCategoryName", type text}, {"اسم فئة المنتج / Product Category Name", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

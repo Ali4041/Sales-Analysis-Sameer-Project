@@ -1,0 +1,292 @@
+table 'All Measures'
+	lineageTag: c29ee90f-b9c1-4de2-bcc2-f1861028e53a
+
+	measure 'Sales Amount' = SUM(FactInternetSales[SalesAmount])
+		lineageTag: 6330fa50-4471-4d30-b0a8-1dde8b9d1a5a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales Amount LY' = CALCULATE( [Sales Amount] , DATEADD(DimDate[FullDateAlternateKey], - 1 , YEAR) )
+		lineageTag: ea7941d1-96b1-4d2d-bdf5-170984f6347b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales Amount LW' = CALCULATE( [Sales Amount] , DATEADD(DimDate[FullDateAlternateKey], - 7 , DAY) )
+		lineageTag: f2961c0e-2526-440a-8127-5e22d9cc7c61
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Growth Over LY %' = DIVIDE( [Sales Amount] , [Sales Amount LY] ) -1
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: fcefdecf-6ac2-4b66-88fa-a730ba19d6d9
+
+	measure 'trend axix' = 1
+		formatString: 0
+		lineageTag: 2d132459-afd5-453f-9abd-a4f82241fa7f
+
+	measure 'Order Quantity' = SUM(FactInternetSales[OrderQuantity])
+		formatString: 0
+		lineageTag: dd6623aa-63e1-425e-a336-bd55835ca9fc
+
+	measure 'No Of Customers' = DISTINCTCOUNT(FactInternetSales[CustomerKey])
+		formatString: 0
+		lineageTag: f4779922-10d9-4259-bde1-01e08a0dd6bb
+
+	measure 'Promotion Period in Month' = DATEDIFF(MIN(DimPromotion[StartDate]),MIN(DimPromotion[EndDate]),MONTH)
+		formatString: 0
+		lineageTag: 863fc2f9-fc69-41a5-ab01-ff691dc1749c
+
+	measure 'Sales Amount ALL' =
+			CALCULATE([Sales Amount] , ALL(DimPromotion),
+			FILTER( ALL(DimPromotion),DimPromotion[EnglishPromotionName] <> "No Discount"))
+		lineageTag: 59df2321-24cc-4ffe-adf1-c6d5161d1ba7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Prmotion Contribution BY Sales' = DIVIDE( [Sales Amount] , [Sales Amount ALL])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e6554f9a-42dd-44bc-8362-177cf9094c48
+
+	measure Test = ```
+			PATHCONTAINS( 
+			    SELECTEDVALUE(DimEmployee[Hierarchey]), 
+			    MAXX( 
+			        FILTER( 
+			            DimEmployee, 
+			            DimEmployee[EmailAddress] = USERPRINCIPALNAME() 
+			        ), 
+			        DimEmployee[EmployeeKey] 
+			    ) 
+			)
+			```
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: fde681ff-9aff-4751-814f-28c1f278cea1
+
+	measure 'Full Month Sales on all dates' = ```
+			
+			CALCULATE([Sales Amount] 
+			    ,DATESBETWEEN( 
+			        DimDate[FullDateAlternateKey], 
+			        STARTOFMONTH(DimDate[FullDateAlternateKey]), 
+			        ENDOFMONTH(DimDate[FullDateAlternateKey] ) 
+			        ) 
+			)
+			```
+		displayFolder: Custom Time Intelligence
+		lineageTag: 9efc5792-09e8-4c2b-a3d6-2ba3bcf2f965
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales MTD' =
+			CALCULATE([Sales Amount]
+			,DATESMTD(DimDate[FullDateAlternateKey]) )
+		lineageTag: 227bddb6-cd28-4e6d-967f-d10a6f6b0fec
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales Only Jan feb 2012' = ```
+			
+			CALCULATE( 
+			    [Sales Amount], 
+			    FILTER( 
+			        DimDate, -- if you wrap this line with ALL then result of this measure will show on all rows of current visual. see visual #1
+			        AND( 
+			            DimDate[FullDateAlternateKey] >= DATE( 2012, 1, 1), 
+			            DimDate[FullDateAlternateKey] <= DATE(2012, 2, 29) 
+			        ) 
+			    ) 
+			)
+			```
+		displayFolder: Custom Time Intelligence
+		lineageTag: 9fed404b-0aa0-427a-a929-2897157da38a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ytd Sales custom' = ```
+			
+			VAR max_date = MAX(DimDate[FullDateAlternateKey])
+			VAR max_year = YEAR(max_date)
+			VAR dates_YTD = 
+			FILTER( 
+			  ALL  (DimDate), 
+			    DimDate[FullDateAlternateKey] <= max_date &&  
+			    YEAR(DimDate[FullDateAlternateKey]) = max_year 
+			)
+			RETURN
+			CALCULATE( 
+			    [Sales Amount], 
+			    dates_YTD)
+			
+			```
+		displayFolder: Custom Time Intelligence
+		lineageTag: 75734389-eca6-4ab7-9e99-aaef1a49b701
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MTD Sales custom' = ```
+			
+			VAR max_date = MAX(DimDate[FullDateAlternateKey])
+			VAR max_year = YEAR(max_date)
+			VAR max_month = MONTH(max_date)
+			VAR dates_YTD = 
+			FILTER( 
+			    ALL(DimDate), 
+			    DimDate[FullDateAlternateKey] <= max_date &&
+			    YEAR(DimDate[FullDateAlternateKey]) = max_year &&
+			    MONTH(DimDate[FullDateAlternateKey]) = max_month
+			)
+			RETURN
+			CALCULATE( 
+			    [Sales Amount], 
+			    dates_YTD)
+			```
+		displayFolder: Custom Time Intelligence
+		lineageTag: 2032cebc-651d-4e52-a90c-177e2a7d0733
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ytd Sales custom V2' = ```
+			
+			VAR max_date = MAX(DimDate[FullDateAlternateKey])
+			VAR max_year = YEAR(max_date)
+			VAR dates_YTD = 
+			FILTER( 
+			    ALL(DimDate), 
+			    DimDate[FullDateAlternateKey] <= max_date &&
+			    YEAR(DimDate[FullDateAlternateKey]) = max_year 
+			)
+			RETURN
+			CALCULATE( 
+			    [Sales Amount], 
+			    dates_YTD)
+			
+			```
+		displayFolder: Custom Time Intelligence
+		lineageTag: 2cb103ae-1fe8-40d5-aef0-824db66b66e4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Prev Year dateadd' = ```
+			
+			CALCULATE( 
+			    [Sales Amount], 
+			    DATEADD( 
+			        DimDate[FullDateAlternateKey], 
+			        -1,
+			        YEAR
+			    )
+			)
+			```
+		displayFolder: Custom Time Intelligence
+		lineageTag: fc7760a3-0531-44da-ab33-f9211ff06792
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Prev Year prevYear' = ```
+			
+			CALCULATE( 
+			    [Sales Amount], 
+			    PREVIOUSYEAR( 
+			        DimDate[FullDateAlternateKey] 
+			    )
+			)
+			```
+		displayFolder: Custom Time Intelligence
+		lineageTag: d0e79755-7a03-414f-8c3a-7a43c477cde6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Prev Year parallelperiod' = ```
+			
+			CALCULATE( 
+			    [Sales Amount], 
+			    PARALLELPERIOD( 
+			        DimDate[FullDateAlternateKey], 
+			        -1,
+			        YEAR
+			    )
+			)
+			```
+		displayFolder: Custom Time Intelligence
+		lineageTag: d358a66b-d4e6-4d3b-9aa7-a8c769131b53
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'sales Removefilter' = ```
+			
+			/*DIVIDE( 
+			    [Sales Amount],*/
+			    CALCULATE( 
+			        [Sales Amount],
+			        ALL(DimCustomer[CustomerKey] )
+			    )
+			        --))
+			```
+		lineageTag: b27b1291-d1c5-49cd-b399-f33bb68f3590
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure cancatenatex = ```
+			
+			VAR aa = CONCATENATEX( 
+			                       ADDCOLUMNS(
+			                        SUMMARIZE(
+			                            Dim_DueDate,
+			                            Dim_DueDate[EnglishMonthName],
+			                            Dim_DueDate[MonthNumberOfYear]),
+			
+			                            "MonthName",Dim_DueDate[EnglishMonthName],
+			                            "MonthNumber",Dim_DueDate[MonthNumberOfYear]
+			                       ),
+			                       [MonthName],
+			                       ", ",
+			                       [MonthNumber],
+			                       ASC
+			)
+			
+			
+			                        
+			                            
+			
+			RETURN
+			aa
+			```
+		lineageTag: 34cef4b6-af0f-431b-9af2-ebb9adb02aee
+
+	measure 'test on semantic' = SUM(FactInternetSales[DiscountAmount])
+		lineageTag: ff13124d-fc2b-4ea5-868c-b6d4538c99fc
+
+		formatStringDefinition = "0 ✅"
+
+	measure 'Sales custom for max date year' = ```
+			
+			VAR max_date = MAX(DimDate[FullDateAlternateKey])
+			VAR max_year = YEAR(max_date)
+			VAR dates_YTD = 
+			FILTER( 
+			    (DimDate), 
+			      
+			    YEAR(DimDate[FullDateAlternateKey]) = max_year   -- if you select date range 1-1-2010 to 31-12-2015 then this dax show only 2015 full year number
+			)
+			RETURN
+			CALCULATE( 
+			    [Sales Amount], 
+			    dates_YTD)
+			```
+		displayFolder: Custom Time Intelligence
+		lineageTag: 7bc6fb54-3c2b-4936-875b-ca0f05176611
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'All Measures' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

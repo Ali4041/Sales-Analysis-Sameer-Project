@@ -1,0 +1,37 @@
+table User_Territory
+	lineageTag: 4fb2e5e7-2452-4e58-86cc-8ed2cc73f319
+
+	column email
+		dataType: string
+		lineageTag: 75e1eb83-c7f4-4368-b32a-15771add50cd
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column1
+		dataType: double
+		formatString: 0
+		lineageTag: eea92ea4-7a8e-4b8e-b33c-105f190dd0a1
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition User_Territory = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WSi/NSUvMdUjJTM9My8lPLNFLzs9V0lEyVIrViVZKzMnUS6zKrMKQNgdL49BrhF+vhVJsLAA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [email = _t, Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"email", type text}, {"Column1", Int64.Type}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type",12345,1,Replacer.ReplaceValue,{"Column1"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value",56,6,Replacer.ReplaceValue,{"Column1"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","ali.aziz@digifloat.com","ali.aziz@digifloat.com",Replacer.ReplaceText,{"email"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2",6,7,Replacer.ReplaceValue,{"Column1"})
+				in
+				    #"Replaced Value3"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
