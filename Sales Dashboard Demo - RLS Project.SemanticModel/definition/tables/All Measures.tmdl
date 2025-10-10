@@ -16,7 +16,7 @@ table 'All Measures'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Growth Over LY %' = DIVIDE( [Sales Amount] , [Sales Amount LY] ) -1
+	measure 'Growth Over LY %' = (DIVIDE( [Sales Amount] , [Sales Amount LY] ) -1)
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: fcefdecf-6ac2-4b66-88fa-a730ba19d6d9
 
